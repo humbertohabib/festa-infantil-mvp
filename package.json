@@ -1,0 +1,21 @@
+{
+  "name": "festa-infantil-mvp",
+  "version": "1.0.0",
+  "description": "MVP de site para empresa de festas infantis, pronto para deploy no Render.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "festa infantil",
+    "mvp",
+    "render",
+    "node"
+  ],
+  "author": "Humberto Habib",
+  "license": "MIT"
+}

@@ -1,0 +1,471 @@
+:root {
+  --ink: #201a2b;
+  --muted: #6c617a;
+  --paper: #fffaf6;
+  --surface: #ffffff;
+  --coral: #f26357;
+  --teal: #0f9f9a;
+  --yellow: #f5c74f;
+  --violet: #5b4bb7;
+  --line: rgba(32, 26, 43, 0.14);
+  --shadow: 0 24px 70px rgba(55, 42, 76, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px clamp(18px, 4vw, 56px);
+  background: rgba(255, 250, 246, 0.88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(18px);
+}
+
+.brand,
+.site-nav,
+.hero-actions,
+.trust-strip,
+.site-footer {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.site-nav {
+  gap: 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.site-nav a:hover,
+.header-action:hover {
+  color: var(--coral);
+}
+
+.header-action {
+  color: var(--teal);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.hero {
+  position: relative;
+  min-height: 720px;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(32, 26, 43, 0.74), rgba(32, 26, 43, 0.28) 48%, rgba(32, 26, 43, 0.04)),
+    url("/assets/hero-festa-infantil.png") center / cover;
+}
+
+.hero-content {
+  position: relative;
+  width: min(680px, calc(100% - 36px));
+  margin-left: clamp(18px, 8vw, 96px);
+  padding: 80px 0 130px;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1,
+.section-heading h2,
+.location-copy h2,
+.contact-copy h2 {
+  margin: 0;
+  letter-spacing: 0;
+  line-height: 1.02;
+}
+
+.hero h1 {
+  max-width: 660px;
+  font-size: clamp(2.75rem, 7vw, 5.8rem);
+}
+
+.hero-copy {
+  max-width: 610px;
+  margin: 24px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 1.15rem;
+}
+
+.hero-actions {
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 20px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button.primary {
+  background: var(--coral);
+  color: #fff;
+  box-shadow: 0 18px 36px rgba(242, 99, 87, 0.3);
+}
+
+.button.secondary {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+}
+
+.button.whatsapp {
+  background: #1fae63;
+  color: #fff;
+}
+
+.trust-strip {
+  width: min(1120px, calc(100% - 36px));
+  min-height: 116px;
+  justify-content: space-between;
+  gap: 18px;
+  margin: -58px auto 0;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.trust-strip div {
+  flex: 1;
+  min-width: 0;
+}
+
+.trust-strip strong {
+  display: block;
+  color: var(--violet);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.trust-strip span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.section,
+.location-section,
+.contact-section {
+  width: min(1120px, calc(100% - 36px));
+  margin: 0 auto;
+  padding: 96px 0;
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.section-heading h2,
+.location-copy h2,
+.contact-copy h2 {
+  font-size: clamp(2rem, 4vw, 3.4rem);
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-card,
+.contact-form,
+.map-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 14px 34px rgba(55, 42, 76, 0.08);
+}
+
+.service-card {
+  min-height: 238px;
+  padding: 28px;
+}
+
+.service-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: #e7fbf7;
+  color: var(--teal);
+  font-size: 1.25rem;
+}
+
+.service-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.25rem;
+}
+
+.service-card p,
+.contact-copy p,
+.map-card span {
+  color: var(--muted);
+}
+
+.location-section,
+.contact-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(320px, 1.1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: center;
+}
+
+address {
+  margin-top: 24px;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 700;
+}
+
+.map-card {
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  background:
+    linear-gradient(90deg, rgba(15, 159, 154, 0.13) 1px, transparent 1px),
+    linear-gradient(rgba(15, 159, 154, 0.13) 1px, transparent 1px),
+    #f7fffc;
+  background-size: 42px 42px;
+  text-align: center;
+}
+
+.map-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--coral);
+  transform: rotate(-45deg);
+  box-shadow: 0 12px 28px rgba(242, 99, 87, 0.3);
+}
+
+.map-card p {
+  margin: 18px 0 0;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.contact-section {
+  align-items: start;
+  padding-top: 40px;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.contact-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 13px 14px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--teal);
+  outline: 3px solid rgba(15, 159, 154, 0.14);
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.form-status {
+  min-height: 22px;
+  margin: 0;
+  color: var(--teal);
+  font-weight: 800;
+}
+
+.form-status.error {
+  color: #c94037;
+}
+
+.site-footer {
+  justify-content: space-between;
+  gap: 16px;
+  padding: 30px clamp(18px, 4vw, 56px);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .site-header {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .hero {
+    min-height: 690px;
+  }
+
+  .hero-media {
+    background:
+      linear-gradient(180deg, rgba(32, 26, 43, 0.82), rgba(32, 26, 43, 0.38)),
+      url("/assets/hero-festa-infantil.png") center / cover;
+  }
+
+  .hero-content {
+    margin: 0 auto;
+    padding-top: 70px;
+  }
+
+  .trust-strip,
+  .service-grid,
+  .location-section,
+  .contact-section {
+    grid-template-columns: 1fr;
+  }
+
+  .trust-strip {
+    display: grid;
+    margin-top: -38px;
+  }
+
+  .service-grid {
+    display: grid;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    padding: 14px 18px;
+  }
+
+  .brand {
+    font-size: 0.95rem;
+  }
+
+  .header-action {
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    min-height: 660px;
+  }
+
+  .hero h1 {
+    font-size: 2.55rem;
+  }
+
+  .hero-copy {
+    font-size: 1rem;
+  }
+
+  .button,
+  .hero-actions {
+    width: 100%;
+  }
+
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
